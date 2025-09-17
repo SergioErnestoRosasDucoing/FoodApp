@@ -38,7 +38,7 @@ fun CategoryIcon(category: Category) {
         ){
             AsyncImage(
                 model = category.image,
-                contentDescription = category.image,
+                contentDescription = category.categoryName,
                 modifier = Modifier
                     .size(75.dp)
                     .align(Alignment.Center),

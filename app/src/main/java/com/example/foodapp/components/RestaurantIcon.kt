@@ -36,7 +36,7 @@ fun RestaurantIcon(restaurant: Restaurant) {
         ){
             AsyncImage(
                 model = restaurant.image,
-                contentDescription = restaurant.image,
+                contentDescription = restaurant.restaurantName,
                 modifier = Modifier
                     .fillMaxSize(),
                 placeholder = painterResource(R.drawable.ic_launcher_background),

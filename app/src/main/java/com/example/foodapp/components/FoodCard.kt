@@ -37,12 +37,12 @@ fun FoodCard(food: Food) {
     ){
         Box(
             modifier = Modifier
-                .height(160.dp)
+                .height(140.dp)
                 .fillMaxWidth()
         ) {
             AsyncImage(
                 model = food.image,
-                contentDescription = food.image,
+                contentDescription = food.name,
                 modifier = Modifier
                     .fillMaxSize(),
                 placeholder = painterResource(R.drawable.ic_launcher_background),
