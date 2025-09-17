@@ -6,15 +6,22 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.AccountCircle
@@ -27,10 +34,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Devices
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
+import com.example.foodapp.models.Category
+import com.example.foodapp.models.MockCategories
+import com.example.foodapp.ui.theme.BrandOrange
 import com.example.foodapp.ui.theme.FoodAppTheme
+import com.example.foodapp.components.CategoryIcon
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -39,7 +53,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             FoodAppTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-
+                    HomeScreen()
                 }
             }
         }
@@ -51,7 +65,8 @@ fun HomeScreen(){
     Column (
         modifier = Modifier
             .fillMaxSize()
-            .padding(15.dp)
+            .padding(top = 20.dp)
+            .padding(all = 20.dp)
     ) {
         // Row para barra superior
         Row (
@@ -85,18 +100,10 @@ fun HomeScreen(){
 
         // LazyRow para las categorias
         LazyRow (
-
+            contentPadding = PaddingValues(vertical = 12.dp),
         ) {
-            Box(
-                modifier = Modifier
-                    .size(50.dp)
-                    .clip(CircleShape)
-                    .background(Color.Red),
-                contentAlignment = Alignment.Center
-            ) {
-                Image(
-
-                )
+            items(MockCategories) { c ->
+                CategoryIcon(category = c)
             }
         }
 
@@ -129,6 +136,8 @@ fun HomeScreen(){
         }
     }
 }
+
+
 
 
 @Preview(
