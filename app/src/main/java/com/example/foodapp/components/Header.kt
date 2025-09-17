@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -43,11 +44,16 @@ fun Header() {
             fontSize = 22.sp,
             fontWeight = FontWeight.Bold
         )
-        Icon(
-            imageVector =  Icons.AutoMirrored.Filled.ExitToApp,
-            contentDescription =  "Logout",
-            tint = BrandOrange,
-            modifier = Modifier.size(32.dp)
-        )
+        Button(
+            onClick = {}
+        ) {
+            Icon(
+                imageVector =  Icons.AutoMirrored.Filled.ExitToApp,
+                contentDescription =  "Logout",
+                tint = BrandOrange,
+                modifier = Modifier.size(32.dp)
+            )
+        }
+
     }
 }
