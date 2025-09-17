@@ -1,6 +1,7 @@
 package com.example.foodapp
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -45,6 +46,9 @@ import com.example.foodapp.models.MockCategories
 import com.example.foodapp.ui.theme.BrandOrange
 import com.example.foodapp.ui.theme.FoodAppTheme
 import com.example.foodapp.components.CategoryIcon
+import com.example.foodapp.components.RestaurantIcon
+import com.example.foodapp.models.MockRestaurants
+import com.example.foodapp.models.Restaurant
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -111,14 +115,18 @@ fun HomeScreen(){
         Row (
 
         ){
-
+            Text(
+                text = "Busca los mejores restaurantes"
+            )
         }
 
         // LazyRow para los restaurantes
         LazyRow (
 
         ) {
-
+            items(MockRestaurants) { res ->
+                RestaurantIcon(restaurant = res)
+            }
         }
 
         // Row para nuestras mejores comidas
@@ -136,7 +144,6 @@ fun HomeScreen(){
         }
     }
 }
-
 
 
 
